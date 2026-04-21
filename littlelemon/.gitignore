@@ -13,6 +13,9 @@ my.cnf
 .my.cnf
 auth_token.txt
 
+# Ignore the database config folder entirely
+db_config/
+
 # macOS specific
 .DS_Store
 
