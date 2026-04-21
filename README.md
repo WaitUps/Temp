@@ -80,26 +80,51 @@ Mario and Adrian, the owners of Little Lemon, want to scale their digital presen
 
 ## **How to Run the Project**
 
-1.  **Clone the repository:**
-    ```bash
-    git clone <repository-url>
-    ```
-2.  **Setup Environment:**
-    ```bash
-    pipenv install
-    pipenv shell
-    ```
-3.  **Database Configuration:**
-    Ensure you have a MySQL server running and create a database named `LittleLemon`. Update your `my.cnf` or `settings.py` with your credentials.
-4.  **Apply Migrations:**
-    ```bash
-    python manage.py migrate
-    ```
-5.  **Run Tests:**
-    ```bash
-    python manage.py test
-    ```
-6.  **Start Server:**
-    ```bash
-    python manage.py runserver
-    ```
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   ```
+2. **Setup Environment:**
+   ```bash
+   pipenv install
+   pipenv shell
+   ```
+3. **Database Configuration:**
+   - Ensure you have a MySQL server running and create a database named `LittleLemon`.
+   - Navigate to the project root (where `manage.py` is located).
+   - Create a folder named `db_config`.
+   - Inside `db_config`, create a file named `my.cnf` using the sample format provided below.
+4. **Apply Migrations:**
+   ```bash
+   python manage.py migrate
+   ```
+5. **Run Tests:**
+   ```bash
+   python manage.py test
+   ```
+6. **Start Server:**
+   ```bash
+   python manage.py runserver
+   ```
+
+---
+
+## **Database Configuration Sample**
+
+To connect this Django project to your MySQL instance, locate or create the `my.cnf` file in the following directory:
+`littlelemon/db_config/my.cnf`
+
+**Sample `my.cnf` content:**
+
+```ini
+# my.cnf
+[client]
+database = LittleLemon
+user = root
+password = ''
+host = 127.0.0.1
+port = 3306
+default-character-set = utf8
+```
+
+> **Security Note:** The `db_config/` directory is included in the `.gitignore` file to ensure that local database credentials and sensitive configurations are never pushed to the public repository.
